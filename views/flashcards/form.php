@@ -1,0 +1,5 @@
+<div class="page-head"><div><a class="back" href="<?=url('course/'.$courseId)?>">← Курс</a><span class="eyebrow">КАРТКИ</span><h1>Навчальні картки</h1><p class="muted">Додавайте кілька карток за один раз. Зображення можна додати до обох сторін.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="stack"><input type="hidden" name="csrf" value="<?=csrf()?>"><div class="card"><label>Швидко додати з тексту<p class="muted" style="margin:4px 0 8px">Один рядок — одна картка: <b>лицьова сторона — зворотна сторона</b></p><textarea id="cardsImport" rows="6" placeholder="cat - кіт
+dog - собака
+book - книга"></textarea></label><button type="button" class="btn ghost" id="importCards">＋ Створити картки з тексту</button></div><div id="cards" class="stack"></div><div class="actions"><button type="button" class="btn ghost" onclick="addCard()">＋ Додати картку</button><button class="btn primary">💾 Зберегти</button></div></form>
+<script defer src="<?=e(base_url().'/public/js/flashcards-form-18.js')?>"></script>

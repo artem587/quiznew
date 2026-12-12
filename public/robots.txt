@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /config/
+Disallow: /cron/
+Disallow: /storage/
+Disallow: /views/
+Disallow: /public/uploads/
+Disallow: /check.php
+Sitemap: https://quizspacelili.42web.io/sitemap.xml

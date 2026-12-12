@@ -1,0 +1,211 @@
+/* Live player (student phone screen) — same visual language as the normal play pages
+   (views/quiz/play.php, matching/play.php, special/memory-play.php, letters-play.php, fill-play.php).
+   Loaded only on live-player pages (see views/layout/header.php). Live behaviour is unchanged. */
+
+/* Page: normal app background and surfaces instead of the dark stage. */
+.live-player-mode { background: var(--bg) !important; }
+.live-player-page { color: var(--ink); }
+.live-player-page #player-stage { color: var(--ink); }
+.live-player-page #player-stage h1,
+.live-player-page #player-stage h2,
+.live-player-page #player-stage h3 { color: var(--ink) !important; text-shadow: none; }
+.live-player-page #player-stage .muted { color: var(--muted) !important; }
+
+/* Top bar: a normal card strip; score as an accent pill. */
+.live-player-page .live-player-bar {
+  background: var(--surface) !important; color: var(--ink) !important;
+  border: 1px solid var(--line); border-radius: 5px; box-shadow: var(--shadow-sm);
+  min-height: 0; padding: 10px 14px; margin: 0 0 14px; font-size: 15px;
+}
+.live-player-page .live-player-bar b:first-child { color: var(--accent); }
+.live-player-page .live-player-bar #player-score {
+  min-width: 46px; padding: 4px 12px; border-radius: 5px; text-align: center;
+  background: var(--accent-soft); color: var(--accent) !important; font-variant-numeric: tabular-nums;
+}
+.live-player-page .live-player-team { color: var(--muted); font-weight: 650; }
+
+/* Screens: feedback and leaderboard are cards; the question screen is transparent
+   so the question itself is the card (same as the normal quiz). */
+.live-player-page .player-screen { color: var(--ink); background: transparent; min-height: 0; padding: 0; }
+.live-player-page #screen-feedback,
+.live-player-page #screen-leaderboard {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 5px; box-shadow: var(--shadow-sm);
+  padding: 26px 22px; text-align: center;
+}
+.live-player-page #screen-feedback #feedback-icon { color: var(--accent); }
+.live-player-page .live-wait {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 5px;
+  box-shadow: var(--shadow-sm); padding: 26px 22px; font-size: 17px; font-weight: 650;
+}
+.live-player-page .live-wait-full { min-height: 0; padding: 38px 22px; }
+.live-player-page .live-wait .live-q-count { color: var(--accent); }
+.live-player-page .live-wait .player-timer { margin-top: 14px; }
+
+/* Question card (normal .quiz-question look). */
+.live-player-page .live-normal-card {
+  width: 100%; max-width: 960px; margin: 0 auto; box-sizing: border-box;
+  background: var(--surface) !important; color: var(--ink);
+}
+.live-player-page .live-normal-card .quiz-question-heading { gap: 10px 12px; align-items: center; }
+.live-player-page .live-normal-card .quiz-progress { flex: 1 1 150px; margin: 0 !important; font-size: 13px; color: var(--muted); }
+.live-player-page .live-normal-card .player-timer.live-timer-pill {
+  display: inline-flex; flex-direction: row; align-items: center; margin: 0 0 0 auto; padding: 6px 12px;
+  border-radius: 5px; background: var(--accent-soft); color: var(--accent); font-size: 15px; font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.live-player-page .live-normal-card .quiz-question-prompt {
+  color: var(--ink) !important; text-align: left; font-size: clamp(19px, 2.5vw, 26px); line-height: 1.3; margin-bottom: 16px !important;
+}
+.live-player-page .live-normal-card .muted { margin: 4px 0 12px; font-size: 14px; line-height: 1.5; }
+.live-player-page .live-normal-card > .question-image,
+.live-player-page .live-normal-card > .live-player-question-image { margin-left: auto; margin-right: auto; }
+
+/* Choice answers: normal .choice rows, with the live colour/shape as a small badge. */
+.live-player-page .live-choice-list { display: grid; gap: 0; }
+.live-player-page .choice.live-answer-choice {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; height: auto;
+  margin: 9px 0 0; padding: 12px 14px; box-sizing: border-box; border: 1px solid var(--line);
+  border-radius: 5px; background: var(--surface); color: var(--ink); box-shadow: none;
+  font: inherit; font-size: 17px; font-weight: 600; text-align: left; cursor: pointer;
+  transform: none; overflow: visible;
+}
+.live-player-page .choice.live-answer-choice:hover,
+.live-player-page .choice.live-answer-choice:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.live-player-page .choice.live-answer-choice:active { transform: none; }
+.live-player-page .choice.live-answer-choice:disabled { opacity: 1; cursor: default; }
+.live-player-page .live-answer-choice .live-shape-glyph {
+  display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; min-width: 34px; margin: 0;
+  border-radius: 5px; color: #fff !important; font-size: 16px; font-weight: 900; line-height: 1; transform: none;
+  box-shadow: none; animation: none;
+}
+.live-player-page .live-answer-choice .live-answer-text {
+  display: block !important; flex: 1 1 auto; min-width: 0; max-height: none; overflow: visible;
+  color: inherit; font-size: inherit; font-weight: inherit; line-height: 1.35; overflow-wrap: anywhere;
+  -webkit-line-clamp: unset; -webkit-box-orient: initial; text-shadow: none;
+}
+.live-player-page .live-answer-choice .choice-image { display: block; max-width: min(240px, 100%); max-height: 180px; margin-top: 8px; object-fit: contain; }
+.live-player-page .live-answer-choice:disabled .live-answer-text { opacity: 1; }
+
+/* Letters / words: normal letters-play tiles and drop zones. */
+.live-player-page .live-tiles-zone {
+  min-height: 65px; margin: 12px 0; padding: 10px; border: 1px dashed var(--line) !important; border-radius: 5px;
+  background: var(--surface-soft) !important; box-sizing: border-box;
+}
+.live-player-page .live-tiles-answer { border-color: #cbbbe2 !important; background: color-mix(in srgb, var(--accent) 5%, var(--surface)) !important; }
+.live-player-page .live-tiles-bank { border-style: solid !important; }
+.live-player-page .live-letter-tile.letters-tile {
+  display: inline-grid; place-items: center; min-width: 40px; min-height: 43px; padding: 6px 10px;
+  border: 1px solid #e5dced !important; border-bottom-width: 3px !important; border-radius: 5px;
+  background: linear-gradient(145deg, var(--surface), var(--accent-soft)) !important; color: var(--ink) !important;
+  box-shadow: 0 3px 6px rgb(40 30 80 / 10%); font-size: 16px; font-weight: 800; cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.live-player-page .live-letter-tile.letters-tile.dragging { opacity: .35 !important; }
+.live-player-page .live-player-question-prompt + .muted + .live-tiles-zone { margin-top: 6px; }
+
+/* Matching: normal matching-game columns and match cards. */
+.live-player-page .live-pairs-grid.matching-game { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.live-player-page .live-pairs-column { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 5px; background: color-mix(in srgb, var(--surface) 82%, var(--accent-soft)); }
+.live-player-page .live-pairs-column h3 { margin: 0 0 10px; text-align: left; color: var(--muted) !important; font-size: 11px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+.live-player-page .match-card.live-pair-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; margin: 9px 0; padding: 12px 14px;
+  box-sizing: border-box; border: 1px solid var(--line); border-radius: 5px; background: var(--surface);
+  color: var(--ink); box-shadow: var(--shadow-sm); text-align: left; font: inherit; font-size: 16px; font-weight: 600;
+}
+.live-player-page .match-card.live-pair-item .match-grip { color: var(--muted); font-size: 18px; flex: 0 0 25px; }
+.live-player-page .match-card.live-pair-item.is-selected { border-color: var(--accent); background: var(--accent-soft); }
+.live-player-page .match-card.live-pair-item.is-paired { border-color: color-mix(in srgb, #2f9d72 58%, var(--line)); background: color-mix(in srgb, #2f9d72 9%, var(--surface)); }
+.live-player-page .match-card.live-pair-item { flex-wrap: wrap; }
+.live-player-page .live-pair-item .live-pair-content { display: block; min-width: 0; flex: 1 1 0; overflow-wrap: anywhere; }
+.live-player-page .live-pair-item .live-pair-status { flex: 0 1 calc(100% - 37px); min-width: 0; display: block; margin: 2px 0 0 37px; color: var(--muted); font-size: 12px; font-weight: 600; white-space: normal; overflow-wrap: anywhere; }
+.live-player-page .live-pairs-progress { margin: 12px 0; color: var(--ink); font-weight: 650; text-align: center; }
+.live-player-page .live-pairs-submit { width: 100%; min-height: 48px; }
+
+/* Find pairs / closed cards: normal pairs-board and memory-game-grid. */
+.live-player-page .live-find-pairs-status,
+.live-player-page .live-closed-cards-status {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin: 12px 0; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 5px; background: var(--surface-soft); color: var(--ink);
+}
+.live-player-page .live-find-pairs-grid.pairs-board { width: 100%; max-width: 100%; margin: 14px 0 0; }
+.live-player-page .live-closed-cards-grid.memory-game-grid { margin: 14px 0 0; }
+.live-player-page .live-board-complete { margin-top: 12px; padding: 10px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); font-weight: 800; text-align: center; }
+.live-player-page .live-board-toast { margin: 10px 0 0; color: #2f9d72; font-weight: 800; text-align: center; }
+.live-player-page .live-answer-error { color: #c4475b; font-weight: 700; }
+
+/* Text answers: normal input + primary button. */
+.live-player-page .live-text-answer-label { display: block; margin: 14px 0; font-weight: 700; text-align: left; }
+.live-player-page .live-text-answer-label .input { display: block; width: 100%; margin-top: 6px; box-sizing: border-box; font-size: 17px; }
+.live-player-page .live-text-submit { width: 100%; min-height: 48px; }
+
+/* Phones: keep the same card rhythm as the normal quiz, no sideways scrolling. */
+@media (max-width: 640px) {
+  .live-player-page { padding-inline: 10px; }
+  .live-player-page .live-normal-card { padding: 16px 14px !important; }
+  .live-player-page .choice.live-answer-choice { font-size: 16px; min-height: 52px; }
+  .live-player-page .live-pairs-grid.matching-game { grid-template-columns: 1fr; }
+  .live-player-page .live-player-bar { font-size: 14px; padding: 8px 10px; }
+}
+.live-player-page .live-player-team:empty { display: none; }
+.live-player-page .live-normal-card .muted,
+.live-player-page .live-wait p { font-weight: 500; }
+
+/* Full-screen student card dialog: portal to body so it is never clipped by the game stage. */
+
+.memory-fullscreen-overlay{
+  position:fixed!important;inset:0!important;z-index:2147483647!important;isolation:isolate;
+  display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  background:rgba(8,10,22,.88);backdrop-filter:blur(5px);overscroll-behavior:contain;
+}
+.memory-fullscreen-panel{
+  position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  width:min(100%,1000px);max-height:min(92dvh,1000px);min-height:min(360px,82dvh);
+  overflow:auto;overscroll-behavior:contain;box-sizing:border-box;
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);
+  box-shadow:0 28px 90px rgba(0,0,0,.42);text-align:center;padding:clamp(24px,5vw,58px);
+}
+.memory-fullscreen-heading{
+  display:flex;align-items:center;justify-content:center;min-height:40px;margin:0 42px 12px;
+  color:var(--accent);font-size:clamp(16px,2vw,21px);font-weight:950;letter-spacing:.02em;
+}
+.memory-fullscreen-panel .memory-face{
+  display:flex!important;position:static!important;opacity:1!important;visibility:visible!important;transform:none!important;
+  flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;height:auto!important;min-height:240px;
+  color:var(--ink)!important;background:transparent!important;
+}
+.memory-fullscreen-panel .memory-face *{visibility:visible;}
+.memory-fullscreen-panel b,.memory-fullscreen-panel h3{font-size:clamp(1.15rem,3.2vw,2.15rem);white-space:pre-wrap;color:var(--ink);}
+.memory-fullscreen-panel .memory-question-content{width:min(100%,760px);display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:8px;color:var(--ink);}
+.memory-fullscreen-panel .memory-question-content p,.memory-fullscreen-panel .memory-question-content small{color:var(--ink);}
+.memory-fullscreen-panel .memory-question-prompt{margin:0;color:var(--ink);line-height:1.35;overflow-wrap:anywhere;}
+.memory-fullscreen-panel .memory-card-text,.memory-fullscreen-panel .memory-fill-sentence{max-width:100%;margin:8px auto;color:var(--ink);font-size:clamp(17px,2vw,22px);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;}
+.memory-fullscreen-panel .memory-card-image{display:block;max-width:min(90%,700px);max-height:38vh;object-fit:contain;border-radius:8px;}
+.memory-fullscreen-panel .memory-task-bank,.memory-fullscreen-panel .memory-task-zone{width:100%;}
+.memory-fullscreen-panel .memory-task-submit{min-height:48px;}
+.memory-fullscreen-panel .memory-answer-state{margin:0;color:var(--ink);}
+.memory-fullscreen-close{position:absolute;right:12px;top:12px;z-index:5;min-width:40px;min-height:40px;}
+.memory-fullscreen-panel .memory-question-options{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.memory-fullscreen-panel .memory-question-options .memory-card-answer{min-height:52px;white-space:normal;overflow-wrap:anywhere;}
+.memory-card-answer.is-selected{outline:3px solid var(--accent,#6558e8);background:var(--accent-soft,#eceaff);}
+.memory-answer-given{display:block;max-width:100%;overflow-wrap:anywhere;color:var(--muted);}
+@media(max-width:600px){
+  .memory-fullscreen-overlay{padding:8px;}
+  .memory-fullscreen-panel{width:100%;max-height:calc(100dvh - 16px);min-height:min(78dvh,640px);padding:54px 16px 18px;border-radius:12px;}
+  .memory-fullscreen-heading{margin:0 28px 10px;}
+  .memory-fullscreen-panel .memory-face{min-height:0;}
+  .memory-fullscreen-panel .memory-question-options{grid-template-columns:1fr;}
+  .memory-fullscreen-panel .memory-card-image{max-height:32vh;}
+}
+
+
+/* Make card numbers explicit and high-contrast on the student board. */
+.live-player-page #screen-question #question-content .live-closed-cards-question .memory-card-back{color:var(--accent)!important;}
+.live-player-page #screen-question #question-content .live-closed-cards-question .closed-card-number{
+  display:grid!important;visibility:visible!important;opacity:1!important;z-index:4!important;
+  color:var(--accent)!important;background:var(--surface)!important;
+  border:2px solid color-mix(in srgb,var(--accent) 58%,var(--line))!important;
+  font-size:clamp(20px,3vw,29px)!important;font-weight:950!important;line-height:1!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.16)!important;
+}
+.live-player-page .live-closed-cards-question .qs-memory-card{min-height:clamp(118px,17vw,190px);}

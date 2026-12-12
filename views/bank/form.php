@@ -1,0 +1,3 @@
+<div class="page-head"><div><a class="back" href="<?=url('course/'.$courseId)?>">← Курс</a><span class="eyebrow">БАНК</span><h1>Питання → Відповідь</h1><p class="muted">Додавайте так само, як звичайні питання: блоками. Правильна відповідь одна.</p></div></div>
+<form method="post" class="stack"><input type="hidden" name="csrf" value="<?=csrf()?>" ><div id="bank-items" class="stack"></div><div class="actions"><button type="button" class="btn ghost" onclick="addBank()">＋ Додати питання</button><button class="btn primary">💾 Зберегти питання</button></div></form>
+<script defer src="<?=e(base_url().'/public/js/bank-form-17.js')?>"></script>

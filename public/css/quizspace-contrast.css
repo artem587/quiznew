@@ -1,0 +1,405 @@
+/* QuizSpace contrast and Live editor consistency fixes. */
+:root {
+  /* Older components use these legacy aliases; keep them tied to the active theme. */
+  --text: var(--ink, #18162c);
+  --primary: var(--accent, #5036ba);
+  --border: var(--line, #e1dce8);
+  --card: var(--surface, #fff);
+  --card-bg: var(--surface, #fff);
+  --surface-2: var(--surface-soft, #f2f0f7);
+  --surface-secondary: var(--surface-soft, #f2f0f7);
+}
+html[data-theme="dark"] {
+  --text: var(--ink, #f6f3ff);
+  --primary: var(--accent, #9b87ff);
+  --border: var(--line, #362e50);
+  --card: var(--surface, #1e1930);
+  --card-bg: var(--surface, #1e1930);
+  --surface-2: var(--surface-soft, #26203c);
+  --surface-secondary: var(--surface-soft, #26203c);
+}
+
+body { color: var(--ink) !important; }
+:is(.page-head, .live-head, .live-quiz-manager, .live-manager-toolbar, .live-builder-actions,
+    .live-question, .live-title-card, .live-answers, .live-answer-list, .live-answer,
+    .live-host, .live-host-grid, .live-stage, .live-player-page) {
+  color: var(--ink);
+}
+
+/* Question builder and launch/scoring controls */
+#live-builder,
+#live-builder .live-question,
+#live-builder .live-question > label,
+#live-builder .live-question label,
+#live-builder .section-title,
+#live-builder .section-title b,
+#live-builder .section-title h3,
+.live-quiz-manager .live-scoring-settings,
+.live-quiz-manager .live-scoring-settings label,
+.live-quiz-manager .live-manager-card label,
+.live-quiz-manager .live-manager-card h2,
+.live-quiz-manager .live-manager-card h3 {
+  color: var(--ink) !important;
+}
+#live-builder input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):not([type="color"]),
+#live-builder textarea,
+#live-builder select,
+.live-quiz-manager input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):not([type="color"]),
+.live-quiz-manager textarea,
+.live-quiz-manager select {
+  background-color: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+  caret-color: var(--accent);
+}
+#live-builder input::placeholder,
+#live-builder textarea::placeholder,
+.live-quiz-manager input::placeholder,
+.live-quiz-manager textarea::placeholder {
+  color: var(--muted) !important;
+  opacity: .82;
+}
+#live-builder input[type="radio"],
+#live-builder input[type="checkbox"],
+.live-quiz-manager input[type="radio"],
+.live-quiz-manager input[type="checkbox"] { accent-color: var(--accent); }
+#live-builder .radio,
+#live-builder .live-answer .radio,
+#live-builder .live-answer-image-upload,
+#live-builder .live-answer input,
+#live-builder .muted,
+.live-quiz-manager .muted,
+.live-quiz-manager .live-scoring-settings p {
+  color: var(--muted) !important;
+}
+#live-builder .live-answer .radio { color: var(--ink) !important; font-weight: 650; }
+#live-builder .live-answer { background: var(--surface-soft); border-color: var(--line); }
+.live-quiz-manager .live-scoring-settings {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+.live-quiz-manager .live-scoring-settings input { color: var(--ink) !important; }
+
+/* Live teacher / student score and result surfaces */
+.live-host :is(h1,h2,h3,h4,p,small,strong,b,label,td,th,span),
+.live-host-grid :is(h1,h2,h3,h4,p,small,strong,b,label,td,th,span) {
+  text-shadow: none;
+}
+.live-host .live-host-prompt,
+.live-host #host-results,
+.live-host #host-results td,
+.live-host #host-results th,
+.live-host .live-host-results-panel,
+.live-host .live-team-score-card,
+.live-host .live-host-board-progress-card,
+.live-host .live-host-game-view {
+  color: var(--ink);
+}
+.live-host .live-host-board-progress-card span,
+.live-host .live-host-board-progress-card small,
+.live-host .live-host-game-view__head,
+.live-host .live-team-score-card small { color: var(--muted); }
+.live-player-page,
+.live-player-page #player-stage,
+.live-player-page .memory-fullscreen-panel,
+.live-player-page .memory-face,
+.live-player-page .memory-question-content,
+.live-player-page .memory-question-content p,
+.live-player-page .memory-question-content h3,
+.live-player-page .memory-question-options {
+  color: var(--ink);
+}
+.live-player-page .memory-question-content .muted,
+.live-player-page .memory-question-content small { color: var(--muted) !important; }
+.live-player-page .memory-question-options button {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+.live-player-page .live-board-complete {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--ink) !important;
+}
+.live-player-page .live-board-complete .live-points-total {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent) !important;
+  font-size: 18px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+/* Keep the player top bar colors from live-player-parity.css; it has its own surface contrast. */
+.live-player-page .live-player-bar #player-score { color: var(--accent) !important; }
+.live-player-page #screen-feedback #feedback-title,
+.live-player-page #screen-leaderboard :is(h2,h3,p,span) { color: var(--ink); }
+.live-player-page #points-awarded { color: var(--accent) !important; }
+
+/* Inputs, dropdown options and disabled controls remain readable in both themes. */
+input, textarea, select { color: var(--ink); }
+select option { background: var(--surface); color: var(--ink); }
+:disabled { opacity: .68; }
+@media (max-width: 600px) {
+  #live-builder .live-question,
+  .live-quiz-manager .live-manager-card { min-width: 0; }
+  .live-quiz-manager .live-scoring-settings { padding: 12px; }
+}
+
+.live-player-page .memory-card-closed.is-disabled {
+  cursor: default !important;
+  opacity: .72;
+  filter: saturate(.78);
+}
+.live-player-page .memory-card-closed.is-disabled:focus { outline: none; }
+.live-player-page .live-board-complete { margin-top: 14px; }
+
+
+/* Consistent readable text in every Live authoring and scoring surface. */
+#live-builder,
+#live-builder .live-title-card,
+#live-builder .live-question,
+#live-builder .live-answers,
+#live-builder .live-answer-list,
+#live-builder .live-builder-actions,
+.live-quiz-manager,
+.live-quiz-manager .live-manager-card,
+.live-quiz-manager .live-launch-settings,
+.live-quiz-manager .live-team-settings,
+.live-quiz-manager .live-scoring-settings {
+  color: var(--ink) !important;
+}
+#live-builder :is(h1,h2,h3,h4,b,strong,label,legend,p,small,span),
+.live-quiz-manager :is(h1,h2,h3,h4,b,strong,label,legend,p,small,span),
+.live-host-results-panel :is(h1,h2,h3,h4,b,strong,label,legend,p,small,span) {
+  color: inherit;
+}
+#live-builder .muted,
+.live-quiz-manager .muted,
+.live-host-results-panel .muted { color: var(--muted) !important; }
+#live-builder input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):not([type="color"]),
+#live-builder textarea,
+#live-builder select,
+.live-quiz-manager input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):not([type="color"]),
+.live-quiz-manager textarea,
+.live-quiz-manager select,
+.live-host-results-panel select {
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  -webkit-text-fill-color: var(--ink);
+}
+#live-builder .live-answer input,
+#live-builder .live-answer-image-url,
+#live-builder .live-answer-list input { color: var(--ink) !important; }
+#live-builder .live-answer .radio,
+#live-builder .live-answer .radio input { color: var(--ink) !important; }
+#live-builder input::placeholder,
+#live-builder textarea::placeholder,
+.live-quiz-manager input::placeholder,
+.live-quiz-manager textarea::placeholder { color: var(--muted) !important; opacity: .85; }
+.live-scoring-settings label { display: grid; gap: 8px; color: var(--ink) !important; font-weight: 800; }
+.live-scoring-settings input { max-width: 220px; min-height: 42px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink) !important; }
+.live-player-page #player-score,
+.live-player-page #total-score,
+.live-player-page #round-award,
+.live-player-page #points-awarded { font-variant-numeric: tabular-nums; }
+.live-player-page #feedback-title { color: var(--ink) !important; }
+.live-player-page .points-pop { color: var(--success, #269b68) !important; text-shadow: none !important; }
+.live-host-results-panel #host-results,
+.live-host-results-panel #host-results table,
+.live-host-results-panel #host-results th,
+.live-host-results-panel #host-results td { color: var(--ink) !important; }
+.live-host-results-panel #host-results th { background: var(--surface-soft); }
+html[data-theme="dark"] .live-host-results-panel #host-results td,
+html[data-theme="dark"] .live-host-results-panel #host-results th { border-color: var(--line); }
+
+
+/* Live answer labels use a foreground chosen for their actual palette.
+   Darker stops keep light text readable; orange/teal use dark text on lighter fills. */
+.live-player-mode #player-stage .live-visual-answer.live-color-red,
+.live-host .live-visual-host-card.live-color-red { background: linear-gradient(145deg, #d9344a, #a80e2b) !important; }
+.live-player-mode #player-stage .live-visual-answer.live-color-blue,
+.live-host .live-visual-host-card.live-color-blue { background: linear-gradient(145deg, #1878ce, #0754a5) !important; }
+.live-player-mode #player-stage .live-visual-answer.live-color-green,
+.live-host .live-visual-host-card.live-color-green { background: linear-gradient(145deg, #0d8248, #06713d) !important; }
+.live-player-mode #player-stage .live-visual-answer.live-color-purple,
+.live-host .live-visual-host-card.live-color-purple { background: linear-gradient(145deg, #7143c0, #4f259b) !important; }
+.live-player-mode #player-stage .live-visual-answer.live-color-orange,
+.live-host .live-visual-host-card.live-color-orange { background: linear-gradient(145deg, #ffd17a, #f39a28) !important; }
+.live-player-mode #player-stage .live-visual-answer.live-color-teal,
+.live-host .live-visual-host-card.live-color-teal { background: linear-gradient(145deg, #70e2d6, #25b9aa) !important; }
+
+.live-player-mode #player-stage .live-visual-answer .live-answer-text,
+.live-host .live-visual-host-card > b { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.live-player-mode #player-stage .live-visual-answer.live-color-orange .live-answer-text,
+.live-host .live-visual-host-card.live-color-orange > b,
+.live-player-mode #player-stage .live-visual-answer.live-color-teal .live-answer-text,
+.live-host .live-visual-host-card.live-color-teal > b,
+.live-player-mode #player-stage .live-visual-answer.live-color-orange .live-shape-glyph,
+.live-host .live-visual-host-card.live-color-orange .live-shape-glyph,
+.live-player-mode #player-stage .live-visual-answer.live-color-teal .live-shape-glyph,
+.live-host .live-visual-host-card.live-color-teal .live-shape-glyph { color: #17211f !important; -webkit-text-fill-color: #17211f !important; text-shadow: none !important; }
+
+/* Closed-card tiles are real buttons so tap, mouse and keyboard activation all work. */
+.live-player-page button.memory-card-closed,
+.live-player-page button.qs-memory-card {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: var(--accent) !important;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.live-player-page button.memory-card-closed:not(:disabled):focus-visible {
+  outline: 3px solid var(--accent) !important;
+  outline-offset: 3px;
+}
+.live-player-page button.memory-card-closed:disabled { cursor: default; }
+.live-player-page .memory-card-closed .memory-card-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 100%;
+  line-height: 1.25;
+}
+.live-player-page .memory-card-closed .memory-card-back b { color: inherit; font-size: clamp(14px, 1.7vw, 22px); }
+.live-player-page .memory-card-closed .memory-card-back small { color: var(--muted); font-size: 11px; font-weight: 700; }
+
+
+/* Anonymous closed-card face: decorative surface only, with no number or text label. */
+.live-player-page button.memory-card-closed {
+  padding: 0 !important;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--accent-soft, #e9e7ff), var(--surface, #fff)) !important;
+  border: 1px solid color-mix(in srgb, var(--accent, #6558e8) 35%, var(--line)) !important;
+}
+.live-player-page .memory-card-closed .memory-card-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 12%;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--accent, #6558e8) 13%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--accent, #6558e8) 13%, transparent) 0 2px, transparent 3px),
+    linear-gradient(145deg, color-mix(in srgb, var(--accent, #6558e8) 10%, var(--surface, #fff)), var(--surface, #fff));
+}
+.live-player-page .closed-card-pattern {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 2px solid color-mix(in srgb, var(--accent, #6558e8) 45%, transparent);
+  border-radius: 12px;
+  background:
+    linear-gradient(45deg, transparent 47%, color-mix(in srgb, var(--accent, #6558e8) 18%, transparent) 48% 52%, transparent 53%),
+    linear-gradient(-45deg, transparent 47%, color-mix(in srgb, var(--accent, #6558e8) 18%, transparent) 48% 52%, transparent 53%);
+  opacity: .85;
+  pointer-events: none;
+}
+.live-player-page .memory-card-closed.is-done {
+  border-color: var(--accent, #6558e8) !important;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent, #6558e8) 20%, transparent);
+}
+.live-player-page .memory-card-closed .memory-card-back > *:not(.closed-card-pattern):not(.closed-card-number) { display: none !important; }
+
+
+/* Closed-card numbering must remain visible on the ordinary student board as well as Live. */
+.memory-game-grid .memory-card-closed .memory-card-back .closed-card-number,
+.live-player-page .live-closed-cards-question .memory-card-back .closed-card-number {
+  position:absolute!important;top:50%!important;left:50%!important;z-index:5!important;
+  display:grid!important;visibility:visible!important;opacity:1!important;place-items:center!important;
+  width:clamp(42px,5vw,58px)!important;height:clamp(42px,5vw,58px)!important;
+  transform:translate(-50%,-50%)!important;border:2px solid color-mix(in srgb,var(--accent) 58%,var(--line))!important;
+  border-radius:50%!important;background:var(--surface)!important;color:var(--accent)!important;
+  font-size:clamp(20px,2.8vw,29px)!important;font-weight:950!important;line-height:1!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.16)!important;
+}
+.memory-game-grid .memory-card-closed .memory-card-back .closed-card-pattern {position:absolute;inset:0;z-index:1;}
+.memory-game-grid .memory-card-closed .memory-card-back {position:absolute;inset:0;display:grid;place-items:center;min-height:0;}
+
+/* 2026-12-11: animated, touch-friendly word/letter tiles and stacked Live results. */
+.qs-pointer-placeholder {
+  display:inline-block;
+  box-sizing:border-box;
+  border:2px dashed color-mix(in srgb,var(--accent,#6558e8) 72%,transparent);
+  border-radius:10px;
+  background:color-mix(in srgb,var(--accent,#6558e8) 10%,var(--surface,#fff));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent,#6558e8) 12%,transparent);
+  pointer-events:none;
+  opacity:.9;
+}
+.qs-pointer-drag-ghost {
+  pointer-events:none!important;
+  opacity:.98!important;
+  border-color:color-mix(in srgb,var(--accent,#6558e8) 65%,var(--line))!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.28),0 0 0 3px color-mix(in srgb,var(--accent,#6558e8) 18%,transparent)!important;
+  transform-origin:center center;
+  will-change:transform;
+}
+.qs-pointer-drop-target {
+  outline:2px solid color-mix(in srgb,var(--accent,#6558e8) 58%,transparent)!important;
+  outline-offset:3px;
+  background-color:color-mix(in srgb,var(--accent,#6558e8) 7%,var(--surface-soft,var(--surface)))!important;
+}
+.memory-task-tile,.letters-tile,.live-letter-tile { -webkit-user-drag:none; }
+
+/* Teacher Live results are a full-width section below the stage on desktop and mobile. */
+.live-host .live-host-grid.live-host-grid--stacked {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:18px!important;
+  width:100%!important;
+}
+.live-host .live-host-grid--stacked > .live-stage {
+  order:0!important;
+  width:100%!important;
+  min-height:clamp(390px,58dvh,740px);
+  flex:0 0 auto;
+}
+.live-host .live-host-grid--stacked > .live-host-results-panel {
+  order:1!important;
+  display:block!important;
+  width:100%!important;
+  max-height:none!important;
+  min-height:0!important;
+  overflow:visible!important;
+  flex:0 0 auto;
+  margin:0!important;
+}
+.live-host .live-host-results-panel #host-results {
+  max-height:none!important;
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+  -webkit-overflow-scrolling:touch;
+}
+.live-host .live-host-results-panel .live-host-board-progress-grid {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))!important;
+}
+@media(max-width:760px) {
+  .live-host .live-host-grid.live-host-grid--stacked { gap:12px!important; }
+  .live-host .live-host-grid--stacked > .live-stage { min-height:0; padding:14px 10px; }
+  .live-host .live-host-grid--stacked > .live-host-results-panel { padding:14px 12px!important; }
+  .live-host .live-host-results-panel .live-host-board-progress-grid { grid-template-columns:minmax(0,1fr)!important; }
+  .live-host .live-host-results-panel #host-results table { min-width:560px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .qs-pointer-drag-ghost { box-shadow:none!important; }
+}

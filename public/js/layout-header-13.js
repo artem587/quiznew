@@ -1,0 +1,1 @@
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'uk',includedLanguages:'uk,en,ru,de,pl,ro,bg,tr,fr,es,it,pt,cs,sk,hu',layout:google.translate.TranslateElement.InlineLayout.SIMPLE,autoDisplay:false},'google_translate_element');}
